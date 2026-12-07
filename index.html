@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alok Barnwal | MBA Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rust-dark: #8c2408;
+      --rust: #a32c0c;
+      --coral: #e97c5d;
+      --coral-soft: #fdf2ee;
+      --cream-circle: #f4d68c;
+      --bg-page: #f5f3f0;
+      --white: #ffffff;
+      --text-dark: #222222;
+      --text-muted: #5c5c5c;
+      --border: #e7e2dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: var(--rust-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .brand {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .brand span { color: var(--cream-circle); }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream-circle); }
+
+    .cover-hero {
+      background: linear-gradient(115deg, var(--rust-dark) 0%, var(--rust) 65%, #b83814 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(244, 214, 140, 0.08);
+      top: -120px;
+      right: -100px;
+      pointer-events: none;
+    }
+    .cover-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.1;
+    }
+    .cover-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.3rem);
+      font-weight: 800;
+      color: var(--coral);
+      letter-spacing: 2px;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+    }
+    .cover-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.6rem;
+      font-weight: 500;
+    }
+    .cover-desc {
+      max-width: 530px;
+      font-size: 0.96rem;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 1.8rem;
+    }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 1.25rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.84rem;
+    }
+    .cover-meta span {
+      display: block;
+      color: var(--coral);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .btn-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.35rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-coral { background: var(--coral); color: var(--white); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.7); color: var(--white); }
+
+    .portrait-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .portrait-ring {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--cream-circle);
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 5px solid var(--rust-dark);
+      background: #ddd;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 2.2rem auto;
+      padding: 0 1.25rem;
+    }
+    .sheet {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(34, 34, 34, 0.05);
+    }
+    .sheet-header {
+      background: var(--rust);
+      color: var(--white);
+      padding: 1.15rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sheet-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .sheet-tag {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cream-circle);
+      font-weight: 600;
+    }
+    .sheet-body { padding: 2.2rem 2rem; }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.6rem;
+    }
+    .toc-card {
+      text-decoration: none;
+      color: inherit;
+      padding: 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .toc-card:hover {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+    .toc-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #d6cfc8;
+      line-height: 1;
+      margin-bottom: 0.45rem;
+    }
+    .toc-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--coral);
+      margin-bottom: 0.35rem;
+    }
+    .toc-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+    }
+    .section-accent-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      color: var(--coral);
+      margin-bottom: 0.25rem;
+    }
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .aspiration-callout {
+      background: var(--coral-soft);
+      border-left: 4px solid var(--coral);
+      padding: 1.1rem 1.25rem;
+      border-radius: 6px;
+      margin: 1.15rem 0;
+      font-size: 0.92rem;
+    }
+    .aspiration-callout strong { color: var(--rust-dark); }
+    .aspiration-callout > strong:first-child { display: block; margin-bottom: 0.3rem; }
+
+    .skill-group { margin-top: 0.5rem; }
+    .skill-item { margin-bottom: 0.95rem; }
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .bar-track {
+      height: 8px;
+      background: #ece7e2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rust) 0%, var(--coral) 100%);
+      border-radius: 999px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+    .spec-badge {
+      padding: 0.75rem 0.4rem;
+      border-radius: 8px;
+      background: var(--coral-soft);
+    }
+    .spec-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 auto 0.45rem;
+    }
+    .spec-badge span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--rust-dark);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.15rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .kpi-card {
+      background: var(--coral);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 1.35rem 1.25rem;
+      box-shadow: 0 6px 16px rgba(233, 124, 93, 0.25);
+    }
+    .kpi-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .kpi-label {
+      font-size: 0.85rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    .case-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem;
+      background: #fcfbfa;
+    }
+    .case-box h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.08rem;
+      color: var(--rust-dark);
+      margin-bottom: 0.2rem;
+    }
+    .case-meta {
+      font-size: 0.84rem;
+      color: var(--coral);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    ul.clean-list { padding-left: 1.15rem; }
+    ul.clean-list li {
+      font-size: 0.91rem;
+      margin-bottom: 0.55rem;
+      color: var(--text-dark);
+    }
+    .proof-pill {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rust-dark);
+      background: var(--cream-circle);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .proof-link {
+      display: inline-block;
+      margin-top: 0.65rem;
+      margin-left: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--rust);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    .proof-link:hover { background: var(--rust-dark); }
+
+    .cert-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+      background: #fcfbfa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .cert-info strong {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--rust-dark);
+    }
+    .cert-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .strategy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+    }
+    .strategy-table th {
+      background: var(--coral-soft);
+      color: var(--rust-dark);
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--coral);
+      font-weight: 700;
+    }
+    .strategy-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .back-cover {
+      background: linear-gradient(135deg, var(--rust-dark) 0%, var(--rust) 100%);
+      color: var(--white);
+      padding: 3.5rem 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .back-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .back-cover h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.65rem;
+      color: var(--cream-circle);
+      margin-bottom: 0.75rem;
+    }
+    .back-cover p {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+      max-width: 580px;
+    }
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.9rem;
+    }
+    .contact-list a { color: var(--cream-circle); text-decoration: none; font-weight: 600; }
+    .qr-panel {
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+    .qr-box {
+      display: inline-block;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+    }
+    .qr-box img { display: block; width: 132px; height: 132px; }
+    .qr-panel span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--cream-circle);
+      font-weight: 600;
+    }
+    .copyright {
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 820px) {
+      .cover-grid, .split-2, .back-inner { grid-template-columns: 1fr; }
+      .portrait-ring { width: 230px; height: 230px; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .sheet-body { padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">ALOK <span>BARNWAL</span></a>
+      <nav class="nav-links">
+        <a href="#contents">Contents</a>
+        <a href="#about">01 About</a>
+        <a href="#impact">02 Impact</a>
+        <a href="#casestudy">03 Operations &amp; Projects</a>
+        <a href="#credentials">04 Credentials</a>
+        <a href="#connect">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cover-hero">
+    <div class="cover-grid">
+      <div>
+        <div class="cover-kicker">MBA Student</div>
+        <h1 class="cover-title">PORTFOLIO</h1>
+        <div class="cover-subtitle">Mittal School of Business &bull; Lovely Professional University</div>
+        <p class="cover-desc">
+          This portfolio presents my practical background in store operations, inventory coordination, demand and margin analysis, and data-informed problem-solving built through my BBA, Pantaloons internship, and MBA (General) at Mittal School of Business, LPU.
+        </p>
+        <div class="cover-meta">
+          <div><span>Prepared For</span>Recruiters</div>
+          <div><span>Prepared By</span>Alok Barnwal</div>
+          <div><span>Date</span>December 2026</div>
+        </div>
+        <div class="btn-row">
+          <a href="https://www.linkedin.com/in/alok-barnwal-10-08-/" target="_blank" class="btn btn-coral">LinkedIn Profile</a>
+          <a href="Alok%20CV.pdf" target="_blank" class="btn btn-ghost">Download Full CV (PDF)</a>
+        </div>
+      </div>
+
+      <div class="portrait-stage">
+        <div class="portrait-ring">
+          <img src="Portfolio%20Profile%20pic.jpeg" onerror="this.onerror=null;this.src='Portfolio%20Profile%20pic.jpg';" alt="Alok Barnwal Portrait" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section id="contents" class="sheet">
+      <div class="sheet-header">
+        <h2>Table of Contents</h2>
+        <span class="sheet-tag">Digital Career Portfolio</span>
+      </div>
+      <div class="sheet-body">
+        <div class="toc-grid">
+          <a href="#about" class="toc-card">
+            <div class="toc-num">01</div>
+            <div class="toc-title">About Me &amp; Aspiration</div>
+            <p>Career aspiration in Supply Chain, Operations &amp; Business Analytics, core competencies, and portfolio growth roadmap.</p>
+          </a>
+          <a href="#impact" class="toc-card">
+            <div class="toc-num">02</div>
+            <div class="toc-title">Impact Dashboard</div>
+            <p>Quantified execution across store operations, commercial project delivery, and 33.5 hours of verified learning.</p>
+          </a>
+          <a href="#casestudy" class="toc-card">
+            <div class="toc-num">03</div>
+            <div class="toc-title">Operations &amp; Case Studies</div>
+            <p>Pantaloons store &amp; inventory workflows with verified certificate, end-to-end project execution, and management case study.</p>
+          </a>
+          <a href="#credentials" class="toc-card">
+            <div class="toc-num">04</div>
+            <div class="toc-title">Certifications &amp; Education</div>
+            <p>4 verified LinkedIn Learning certificates (Business Analysis, Data Analytics &amp; Python) and academic qualifications.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="sheet">
+      <div class="sheet-header">
+        <h2>01 &mdash; About Me &amp; Core Competencies</h2>
+        <span class="sheet-tag">Profile &amp; Aspiration</span>
+      </div>
+      <div class="sheet-body">
+        <div class="split-2">
+          <div>
+            <h3 class="section-accent-title">About Me</h3>
+            <div class="section-sub">Alok Barnwal &bull; MBA (General) Candidate, Lovely Professional University</div>
+            <p style="font-size: 0.93rem; margin-bottom: 0.9rem;">
+              Motivated <strong>MBA (General)</strong> candidate at <strong>Lovely Professional University (LPU)</strong> with a BBA background and hands-on exposure to store operations, inventory coordination, and sales trend analysis. Completed an internship at <strong>Pantaloons (Aditya Birla Fashion &amp; Retail Ltd)</strong>, conducted an analytical BBA study on its retail operations, and earned LinkedIn Learning certifications in <strong>Business Analysis, Data Analytics, and Python</strong>.
+            </p>
+            <div class="aspiration-callout">
+              <strong>Career Aspiration Statement</strong>
+              My short-term career goal is to contribute to a growth-driven organization in <strong>Operations, Supply Chain &amp; Logistics Management, or Business Analytics</strong>, applying my inventory coordination experience, demand and margin analysis, and analytical training to drive process efficiency. Over the next 3–5 years, I aspire to grow into an <strong>Operations or Supply Chain Analytics Manager</strong>, using data-backed insights to streamline logistics, inventory, and business workflows.
+            </div>
+            <h4 style="font-size: 0.92rem; color: var(--rust-dark); margin: 1rem 0 0.45rem;">Areas Identified for Further Portfolio Improvement</h4>
+            <ul class="clean-list">
+              <li>Incorporating quantified process efficiency and inventory KPIs from my upcoming MBA Summer Internship.</li>
+              <li>Adding interactive Excel supply chain models, SQL queries, and Power BI analytics dashboards.</li>
+              <li>Documenting operations and supply chain optimization case competition presentations.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="section-accent-title">Skills &amp; Expertise</h3>
+            <div class="section-sub">Operations, Logistics &amp; Analytical Capabilities</div>
+            <div class="skill-group">
+              <div class="skill-item">
+                <div class="skill-top"><span>Inventory &amp; Store Operations</span><span>90%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span>Problem Solving &amp; Process Analysis</span><span>88%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span>Microsoft Office (Excel, PPT, Word)</span><span>86%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 86%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span>Multi-Tasking &amp; Time Management</span><span>85%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span>Business &amp; Data Analytics</span><span>82%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-top"><span>Python Programming Concepts</span><span>75%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width: 75%;"></div></div>
+              </div>
+            </div>
+
+            <h4 style="font-size: 0.92rem; color: var(--rust-dark); margin-top: 1.4rem;">Target Functional Domains</h4>
+            <div class="spec-grid">
+              <div class="spec-badge">
+                <div class="spec-circle">SC</div>
+                <span>Supply Chain</span>
+              </div>
+              <div class="spec-badge">
+                <div class="spec-circle">OP</div>
+                <span>Operations</span>
+              </div>
+              <div class="spec-badge">
+                <div class="spec-circle">BA</div>
+                <span>Biz Analytics</span>
+              </div>
+              <div class="spec-badge">
+                <div class="spec-circle">IO</div>
+                <span>Inventory Ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="sheet">
+      <div class="sheet-header">
+        <h2>02 &mdash; Impact Dashboard</h2>
+        <span class="sheet-tag">Measurable Outcomes</span>
+      </div>
+      <div class="sheet-body">
+        <h3 class="section-accent-title">Key Operational &amp; Analytical Milestones</h3>
+        <div class="section-sub">Verified Execution Across Store Operations, Live Project Delivery &amp; Analytical Upskilling</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-value">33.5 Hrs</div>
+            <div class="kpi-label">4 Verified LinkedIn Learning Credentials Completed</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">&#8377;5,000</div>
+            <div class="kpi-label">End-to-End Commercial Project Revenue Under Strict Timeline</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">2 Months</div>
+            <div class="kpi-label">Pantaloons Store Operations &amp; Inventory Internship</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">100%</div>
+            <div class="kpi-label">Management Case Study &amp; BBA Retail Operations Study Completed</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--text-muted);">
+          Demonstrated ability to manage daily inventory levels, track demand trends, analyze pricing margins, and execute time-bound operational targets with structured discipline.
+        </p>
+      </div>
+    </section>
+
+    <section id="casestudy" class="sheet">
+      <div class="sheet-header">
+        <h2>03 &mdash; Operations Experience, Projects &amp; Case Studies</h2>
+        <span class="sheet-tag">Evidence of Work</span>
+      </div>
+      <div class="sheet-body">
+        <div class="split-2">
+          <div class="case-box">
+            <h3>Operations &amp; Sales Intern &mdash; Pantaloons</h3>
+            <div class="case-meta">Aditya Birla Fashion &amp; Retail Ltd &bull; Durgapur, WB | 12 Aug – 1 Oct 2024</div>
+            <ul class="clean-list">
+              <li>Collaborated with store team members to monitor and maintain accurate floor inventory levels and stock availability.</li>
+              <li>Observed daily demand and sales trends to identify customer preferences and product movement patterns.</li>
+              <li>Maintained organized floor displays, visual merchandising standards, and operational store readiness.</li>
+              <li>Handled customer inquiries regarding product features, pricing, and stock availability.</li>
+            </ul>
+            <div>
+              <span class="proof-pill">Verified Industry Exposure</span>
+              <a href="internship%20certificate.jpeg" target="_blank" class="proof-link">View Certificate</a>
+            </div>
+          </div>
+
+          <div class="case-box">
+            <h3>Live Project: "Brand the Unbranded"</h3>
+            <div class="case-meta">LPU MBA Applied Project &bull; Sep 2026 – Oct 2026</div>
+            <ul class="clean-list">
+              <li>Conceptualised, priced, and executed an end-to-end direct-to-consumer campaign generating <strong>approx. &#8377;5,000 in revenue</strong> within a constrained evaluation timeline.</li>
+              <li>Analysed customer demand preferences, unit pricing margins, and sales feedback to optimize promotional tactics and achieve top evaluation benchmarks.</li>
+              <li>Managed full execution workflow from sourcing and positioning to customer delivery and objection handling.</li>
+            </ul>
+            <span class="proof-pill">End-to-End Execution &bull; &#8377;5,000 Revenue</span>
+          </div>
+        </div>
+
+        <table class="strategy-table">
+          <thead>
+            <tr>
+              <th>Initiative / Research</th>
+              <th>Role &amp; Focus</th>
+              <th>Execution &amp; Methodology</th>
+              <th>Outcome / Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BBA Retail Operations Study</strong><br><span style="color:var(--text-muted); font-size:0.82rem;">"A Study of Detailed Analysis of Pantaloons"</span></td>
+              <td>BBA Project Intern</td>
+              <td>Evaluated store workflows, inventory handling, and customer service operations based on direct floor exposure at Pantaloons, Durgapur.</td>
+              <td>Certified by Aditya Birla Fashion &amp; Retail Ltd (<a href="internship%20certificate.jpeg" target="_blank" style="color:var(--rust); font-weight:600;">View Proof</a>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="credentials" class="sheet">
+      <div class="sheet-header">
+        <h2>04 &mdash; Certifications, Education &amp; Accomplishments</h2>
+        <span class="sheet-tag">Verified Credentials</span>
+      </div>
+      <div class="sheet-body">
+        <div class="split-2">
+          <div>
+            <h3 class="section-accent-title">Certifications (33+ Hrs Verified)</h3>
+            <div class="section-sub">LinkedIn Learning Professional Credentials</div>
+
+            <div class="cert-card">
+              <div class="cert-info">
+                <strong>Getting Started as a Business Analyst (Learning Path)</strong>
+                <span>LinkedIn Learning &bull; 27 hrs 25 mins &bull; Dec 07, 2026</span>
+              </div>
+              <a href="CertificateOfCompletion_Getting%20Started%20as%20a%20Business%20Analyst.pdf" target="_blank" class="proof-link" style="margin:0;">View PDF</a>
+            </div>
+
+            <div class="cert-card">
+              <div class="cert-info">
+                <strong>Programming Concepts for Python</strong>
+                <span>LinkedIn Learning &bull; 3 hrs 26 mins &bull; Nov 28, 2026</span>
+              </div>
+              <a href="CertificateOfCompletion_Programming%20Concepts%20for%20Python%20(1).pdf" target="_blank" class="proof-link" style="margin:0;">View PDF</a>
+            </div>
+
+            <div class="cert-card">
+              <div class="cert-info">
+                <strong>Data Analytics for Business Professionals</strong>
+                <span>LinkedIn Learning &bull; 1 hr 20 mins &bull; Nov 22, 2026</span>
+              </div>
+              <a href="CertificateOfCompletion_Data%20Analytics%20for%20Business%20Professionals%20(4).pdf" target="_blank" class="proof-link" style="margin:0;">View PDF</a>
+            </div>
+
+            <div class="cert-card">
+              <div class="cert-info">
+                <strong>Confident Communication for Introverts</strong>
+                <span>LinkedIn Learning &bull; 1 hr 16 mins &bull; Nov 22, 2026</span>
+              </div>
+              <a href="CertificateOfCompletion_Confident%20Communication%20for%20Introverts%20(3).pdf" target="_blank" class="proof-link" style="margin:0;">View PDF</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-accent-title">Academic Qualifications</h3>
+            <div class="section-sub">Management &amp; Business Foundation</div>
+            <div class="case-box" style="margin-bottom: 0.85rem; padding: 1rem;">
+              <h3>Master of Business Administration (MBA &mdash; General)</h3>
+              <div class="case-meta" style="margin-bottom: 0.2rem;">Lovely Professional University, Phagwara, Punjab &bull; Pursuing</div>
+            </div>
+            <div class="case-box" style="margin-bottom: 0.85rem; padding: 1rem;">
+              <h3>Bachelor of Business Administration (BBA)</h3>
+              <div class="case-meta" style="margin-bottom: 0.2rem;">ABS Academy of Science, Technology and Management, Durgapur, WB &bull; July 2025</div>
+            </div>
+            <div class="case-box" style="margin-bottom: 1.2rem; padding: 1rem;">
+              <h3>High School (10+2)</h3>
+              <div class="case-meta" style="margin-bottom: 0.2rem;">DAV Public School ECL, Pandaveswar, Paschim Bardhaman, WB &bull; July 2022</div>
+            </div>
+
+            <h3 class="section-accent-title">Key Accomplishments</h3>
+            <ul class="clean-list" style="margin-top: 0.4rem;">
+              <li>Successfully completed a 2-month internship at <strong>Pantaloons</strong>, exceeding performance expectations in store operations and customer service.</li>
+              <li>Conducted and submitted an applied BBA research project on <em>"A Study of Detailed Analysis of Pantaloons"</em> retail operations based on practical industry exposure.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="connect" class="back-cover">
+    <div class="back-inner">
+      <div>
+        <h2>Thank You for Reviewing My Portfolio</h2>
+        <p>
+          Thank you for taking the time to review my academic background, retail operations experience, and analytical credentials. I am eager to contribute structured problem-solving, operational discipline, and continuous learning to a growth-driven organization.
+        </p>
+        <div class="contact-list">
+          <div><strong>Email:</strong> <a href="mailto:barnwalalok76@gmail.com">barnwalalok76@gmail.com</a></div>
+          <div><strong>Mobile:</strong> <a href="tel:+918250715545">+91 8250715545</a></div>
+          <div><strong>Location:</strong> Durgapur, West Bengal / Phagwara, Punjab</div>
+        </div>
+        <div class="btn-row">
+          <a href="https://www.linkedin.com/in/alok-barnwal-10-08-/" target="_blank" class="btn btn-coral">Connect on LinkedIn</a>
+          <a href="Alok%20CV.pdf" target="_blank" class="btn btn-ghost">Open Full CV (PDF)</a>
+        </div>
+      </div>
+
+      <div class="qr-panel">
+        <div class="qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.linkedin.com/in/alok-barnwal-10-08-/" alt="Scan to view Alok Barnwal LinkedIn" />
+        </div>
+        <span>Scan to Connect on LinkedIn</span>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>&copy; 2026 Alok Barnwal &bull; MBA Digital Professional Portfolio</span>
+      <span>Mittal School of Business, Lovely Professional University</span>
+    </div>
+  </footer>
+
+</body>
+</html>
